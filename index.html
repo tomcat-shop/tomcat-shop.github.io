@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه خدمات مجازی</title>
+<meta name="description" content="فروشگاه خدمات مجازی و دیجیتال — ساخت سایت و وب‌اپ، ساخت ربات تلگرام، طراحی تصویر، بنر و کاور، ویدیو، صداگذاری و موسیقی، اسکریپت و اتوماسیون.">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F46E5'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='700' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D8%AE%3C/text%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url("fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --accent: #4F46E5;
+  --accent-soft: #EEF0FF;
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7; --quiet: #B6BAC4; --faint: #7E8490;
+    --key: #F4F5F7; --on-key: #111214;
+    --accent: #8B8CF8; --accent-soft: rgb(139 140 248 / .14);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--ground); color: var(--text);
+  font-family: Vazirmatn, system-ui, Tahoma, sans-serif; line-height: 1.8;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Header ---------- */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.brand .mark {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--key); color: var(--on-key); font-size: 17px; font-weight: 700;
+}
+.nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--quiet); }
+.nav-links a:hover { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0;
+  font-family: inherit; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn-key { background: var(--key); color: var(--on-key); }
+.btn-ghost { background: var(--fill); color: var(--text); }
+
+/* ---------- Hero ---------- */
+.hero {
+  margin-top: 18px; border-radius: var(--radius); overflow: hidden; color: #fff;
+  background:
+    radial-gradient(circle at 18% 12%, rgb(129 140 248 / .55), transparent 46%),
+    radial-gradient(circle at 86% 8%, rgb(192 132 252 / .45), transparent 44%),
+    radial-gradient(circle at 72% 100%, rgb(56 189 248 / .30), transparent 48%),
+    linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #4c1d95 100%);
+  padding: 56px 28px 48px; text-align: center;
+}
+.hero h1 { margin: 0 0 12px; font-size: clamp(26px, 5vw, 40px); line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
+.hero p { margin: 0 auto 26px; max-width: 520px; color: rgb(255 255 255 / .78); font-size: 15px; }
+.hero .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero .btn-key { background: #fff; color: #111214; }
+.hero .btn-ghost { background: rgb(255 255 255 / .14); color: #fff; }
+
+/* ---------- Sections ---------- */
+section { padding: 46px 0 6px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+.section-head h2 { margin: 0; font-size: 22px; }
+.section-head span { color: var(--quiet); font-size: 13px; }
+
+/* ---------- Services ---------- */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.service {
+  background: var(--card); border-radius: var(--radius); padding: 22px 20px;
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.service .pic { width: 36px; height: 36px; color: var(--accent); flex: 0 0 auto; }
+.service h3 { margin: 4px 0 0; font-size: 17px; }
+.service p { margin: 0; color: var(--quiet); font-size: 13.5px; flex: 1; }
+.service .price { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 14px; }
+.service .price b { font-size: 15px; }
+.service .price a { color: var(--accent); font-weight: 700; font-size: 13.5px; }
+
+/* ---------- Steps ---------- */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.step { background: var(--card); border-radius: var(--radius); padding: 20px; display: flex; gap: 14px; align-items: flex-start; }
+.step .num {
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 999px;
+  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
+  font-weight: 700; font-size: 15px;
+}
+.step h3 { margin: 2px 0 4px; font-size: 15.5px; }
+.step p { margin: 0; color: var(--quiet); font-size: 13px; }
+
+/* ---------- About ---------- */
+.about {
+  background: var(--card); border-radius: var(--radius); padding: 26px 24px;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: center;
+}
+.about h2 { margin: 0 0 10px; font-size: 21px; }
+.about p { margin: 0; color: var(--quiet); font-size: 14px; }
+.about .facts { display: grid; gap: 10px; }
+.fact { background: var(--fill); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; font-size: 14px; }
+.fact b { font-size: 15px; }
+@media (max-width: 720px) { .about { grid-template-columns: 1fr; } }
+
+/* ---------- Order form ---------- */
+.order { background: var(--card); border-radius: var(--radius); padding: 26px 24px; }
+.order form { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 13px; color: var(--quiet); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: 14.5px; color: var(--text);
+  background: var(--fill); border: 0; border-radius: var(--radius-sm);
+  padding: 12px 14px; min-height: 46px; outline: none; appearance: none; -webkit-appearance: none;
+}
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 2px var(--accent); }
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+  background-position: left 20px center, left 14px center;
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+}
+.form-note { grid-column: 1 / -1; color: var(--quiet); font-size: 12.5px; margin: 0; }
+@media (max-width: 640px) { .order form { grid-template-columns: 1fr; } }
+
+/* ---------- Footer ---------- */
+footer { padding: 36px 0 30px; text-align: center; color: var(--quiet); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hero { padding: 42px 20px 36px; }
+  section { padding-top: 36px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="mark">خ</span>
+      <span>نام کسب‌وکار</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#services">خدمات</a>
+      <a href="#how">روش سفارش</a>
+      <a href="#about">درباره ما</a>
+      <a href="#order">تماس</a>
+    </nav>
+    <a class="btn btn-key" href="#order">سفارش</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>خدمات دیجیتال و هوش مصنوعی، سریع و حرفه‌ای</h1>
+    <p>از ساخت سایت و ربات تلگرام تا طراحی تصویر، ویدیو، صداگذاری و اتوماسیون — ایده‌ات را بگو، آماده‌اش تحویل بگیر.</p>
+    <div class="cta-row">
+      <a class="btn btn-key" href="#services">مشاهده خدمات</a>
+      <a class="btn btn-ghost" href="#order">ثبت سفارش</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="section-head">
+      <h2>خدمات</h2>
+      <span>۵ خدمت فعال</span>
+    </div>
+    <div class="services">
+      <article class="service">
+        <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="m9.5 8-2 2 2 2"/><path d="m14.5 8 2 2-2 2"/></svg>
+        <h3>ساخت سایت و وب‌اپ</h3>
+        <p>طراحی و پیاده‌سازی سایت معرفی، فروشگاه، لندینگ پیج و فرم‌های آنلاین — کاملاً ریسپانسیو برای موبایل و دسکتاپ.</p>
+        <div class="price"><b>قیمت توافقی</b><a href="#order">سفارش</a></div>
+      </article>
+      <article class="service">
+        <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M9 16.5h6"/><path d="M2 12v3"/><path d="M22 12v3"/></svg>
+        <h3>ساخت ربات تلگرام</h3>
+        <p>ساخت ربات‌های سفارشی برای فروشگاه، مدیریت کانال و گروه، پشتیبانی مشتری، فرم سفارش و اتوماسیون کارها.</p>
+        <div class="price"><b>قیمت توافقی</b><a href="#order">سفارش</a></div>
+      </article>
+      <article class="service">
+        <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2.2-.9 2.2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4-4-7.5-9-7.5Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="6.5" cy="15" r="1" fill="currentColor" stroke="none"/></svg>
+        <h3>طراحی تصویر، بنر و کاور</h3>
+        <p>ساخت تصاویر اختصاصی، بنر تبلیغاتی، کاور پست و استوری و آیکون با کمک هوش مصنوعی مطابق با سلیقه و برند شما.</p>
+        <div class="price"><b>قیمت توافقی</b><a href="#order">سفارش</a></div>
+      </article>
+      <article class="service">
+        <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16"/><path d="M17 4v16"/><path d="M3 9h4M3 15h4M17 9h4M17 15h4"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg>
+        <h3>ویدیو، صداگذاری و موسیقی</h3>
+        <p>تولید ویدیوی کوتاه تبلیغاتی، نریشن و صداگذاری متن و ساخت موسیقی یا جینگل اختصاصی برای پروژه‌ها و شبکه‌های اجتماعی.</p>
+        <div class="price"><b>قیمت توافقی</b><a href="#order">سفارش</a></div>
+      </article>
+      <article class="service">
+        <svg class="pic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-3 3 3 3"/><path d="m16 9 3 3-3 3"/><path d="m13.5 6-3 12"/></svg>
+        <h3>اسکریپت و اتوماسیون</h3>
+        <p>نوشتن اسکریپت‌های کاربردی برای مرتب‌سازی و تبدیل فایل‌ها، گزارش‌سازی خودکار و کاهش کارهای تکراری روزمره.</p>
+        <div class="price"><b>قیمت توافقی</b><a href="#order">سفارش</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-head">
+      <h2>روش سفارش</h2>
+      <span>سه قدم ساده</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">۱</span>
+        <div><h3>خدمت را انتخاب کن</h3><p>از میان خدمات، موردی را که می‌خواهی ببین و انتخاب کن.</p></div>
+      </div>
+      <div class="step">
+        <span class="num">۲</span>
+        <div><h3>درخواستت را بفرست</h3><p>فرم سفارش را پر کن یا در تلگرام پیام بده.</p></div>
+      </div>
+      <div class="step">
+        <span class="num">۳</span>
+        <div><h3>تحویل بگیر</h3><p>سفارشت در کمترین زمان انجام و تحویل می‌شود.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2>درباره ما</h2>
+        <p>ما مجموعه‌ای از خدمات دیجیتال و مبتنی بر هوش مصنوعی ارائه می‌کنیم — از ساخت سایت و ربات تلگرام تا تولید محتوای تصویری، ویدیویی، صوتی و اتوماسیون. هدف ما تحویل سریع، تمیز و مطابق با نیاز واقعی شماست.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>تحویل</span><b>سریع و به‌موقع</b></div>
+        <div class="fact"><span>پشتیبانی</span><b>۷ روز هفته</b></div>
+        <div class="fact"><span>سفارش</span><b>سفارشی و توافقی</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="section-head">
+      <h2>ثبت سفارش</h2>
+      <span>فرم پایه</span>
+    </div>
+    <div class="order">
+      <form id="orderForm">
+        <div class="field">
+          <label for="name">نام</label>
+          <input id="name" name="name" type="text" placeholder="مثلاً علی">
+        </div>
+        <div class="field">
+          <label for="contact">راه ارتباط (تلگرام یا شماره)</label>
+          <input id="contact" name="contact" type="text" placeholder="@username">
+        </div>
+        <div class="field full">
+          <label for="service">خدمت مورد نظر</label>
+          <select id="service" name="service">
+            <option value="">انتخاب کن…</option>
+            <option>ساخت سایت و وب‌اپ</option>
+            <option>ساخت ربات تلگرام</option>
+            <option>طراحی تصویر، بنر و کاور</option>
+            <option>ویدیو، صداگذاری و موسیقی</option>
+            <option>اسکریپت و اتوماسیون</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="detail">توضیحات</label>
+          <textarea id="detail" name="detail" placeholder="دقیقاً چه می‌خواهی؟"></textarea>
+        </div>
+        <button class="btn btn-key" type="submit" style="grid-column: 1 / -1;">ارسال سفارش</button>
+        <p class="form-note" id="formNote">این فرم پایه است و هنوز به تلگرام یا واتساپ وصل نشده؛ به‌زودی وصلش می‌کنیم.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© ۲۰۲۶ نام کسب‌وکار — همه حقوق محفوظ است.</div>
+</footer>
+
+<script>
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var note = document.getElementById('formNote');
+    note.textContent = 'فرم خالی است و هنوز جایی برای ارسال وصل نشده. این پایه‌ی سایت است؛ بگو سفارش‌ها به کجا بروند.';
+    note.style.color = 'var(--accent)';
+  });
+</script>
+</body>
+</html>
