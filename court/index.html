@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>دادگاه خنده | اتاق داوری هوش مصنوعی</title>
+<meta name="description" content="دادگاه خنده — اتاق داوری هوش مصنوعی تلگرام؛ حکم خنده‌دار و قابل اشتراک برای کل‌کل‌های دوستانه و گروهی">
+<meta name="theme-color" content="#0f0d0a">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/Vazirmatn-Regular.woff2" crossorigin>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #0f0d0a;
+    --bg-elev: #191611;
+    --bg-card: #211c15;
+    --bg-input: #14110d;
+    --border: rgba(212, 168, 67, 0.22);
+    --border-strong: rgba(212, 168, 67, 0.55);
+    --gold: #e0b44e;
+    --gold-dim: #a8822e;
+    --gold-soft: rgba(224, 180, 78, 0.14);
+    --text: #f6efe2;
+    --text-muted: #b9ae98;
+    --crimson: #d45242;
+    --crimson-soft: rgba(212, 82, 66, 0.18);
+    --emerald: #3eb588;
+    --emerald-soft: rgba(62, 181, 136, 0.16);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(224, 180, 78, 0.13), transparent 70%),
+      radial-gradient(700px 380px at 100% 100%, rgba(212, 82, 66, 0.08), transparent 65%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 2px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .seal {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #2d2415, #18130b);
+    border: 1.5px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 20px rgba(224, 180, 78, 0.16);
+  }
+  .seal svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.2px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .pill-live {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--bg-elev);
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    padding: 0 6px;
+  }
+  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn.active {
+    background: linear-gradient(180deg, rgba(224, 180, 78, 0.22), rgba(224, 180, 78, 0.10));
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  .panel { display: none; animation: fadeIn 0.22s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(180deg, var(--bg-card), var(--bg-elev));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title span.sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  /* Presets strip */
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .preset-chip {
+    flex-shrink: 0;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .preset-chip:active { transform: scale(0.96); }
+  .preset-chip:hover { border-color: var(--border-strong); background: var(--gold-soft); }
+
+  /* Form */
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 11px 12px;
+    outline: none;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(224, 180, 78, 0.14);
+  }
+  textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+
+  .sides-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 620px) {
+    .sides-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .side-box {
+    background: rgba(15, 13, 10, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .side-box.a { border-top: 2px solid var(--crimson); }
+  .side-box.b { border-top: 2px solid var(--emerald); }
+  .side-head {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .side-box.a .side-head { color: #f0897c; }
+  .side-box.b .side-head { color: #6dd9b0; }
+
+  /* Judge picker */
+  .judges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .judge-card {
+    appearance: none;
+    text-align: right;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    transition: border-color 0.16s, background 0.16s, transform 0.1s;
+    position: relative;
+  }
+  .judge-card:active { transform: scale(0.97); }
+  .judge-card.selected {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, rgba(224, 180, 78, 0.18), rgba(20, 17, 13, 0.95));
+    box-shadow: 0 0 0 1px rgba(224, 180, 78, 0.25);
+  }
+  .judge-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+  }
+  .judge-name { font-size: 13.5px; font-weight: 700; }
+  .badge-free, .badge-vip {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .badge-free { background: var(--emerald-soft); color: #7ce3bd; }
+  .badge-vip { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-strong); }
+  .judge-desc { font-size: 11.8px; color: var(--text-muted); line-height: 1.45; }
+
+  /* Primary button */
+  .btn-verdict {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    border-radius: 14px;
+    min-height: 54px;
+    background: linear-gradient(135deg, #f0c869 0%, #c8952e 100%);
+    color: #161108;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(224, 180, 78, 0.28);
+    transition: transform 0.12s ease, filter 0.15s ease;
+    margin-top: 6px;
+  }
+  .btn-verdict:active { transform: scale(0.98); filter: brightness(0.95); }
+
+  /* Verdict Output */
+  .verdict-card {
+    display: none;
+    background:
+      radial-gradient(600px 260px at 50% 0%, rgba(224, 180, 78, 0.16), transparent 70%),
+      linear-gradient(180deg, #241e14, #14110c);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6);
+    margin-top: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict-card.show { display: block; animation: stampIn 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+  @keyframes stampIn {
+    0% { opacity: 0; transform: scale(0.92); }
+    70% { opacity: 1; transform: scale(1.015); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .verdict-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff3f1;
+    background: var(--crimson);
+    padding: 5px 12px;
+    border-radius: 8px;
+    transform: rotate(-2deg);
+    box-shadow: 0 6px 16px rgba(212, 82, 66, 0.35);
+    margin-bottom: 10px;
+  }
+  .verdict-heading {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .verdict-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Blame bar */
+  .blame-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    gap: 10px;
+  }
+  .blame-bar {
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: var(--bg-input);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 14px;
+  }
+  .blame-a {
+    background: linear-gradient(90deg, #c23f30, #e36a5a);
+    height: 100%;
+    transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .blame-b {
+    background: linear-gradient(90deg, #2d9c72, #5ad4a6);
+    height: 100%;
+    transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .verdict-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+    background: rgba(10, 8, 6, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .penalty-box {
+    background: var(--crimson-soft);
+    border: 1px solid rgba(212, 82, 66, 0.4);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .penalty-box strong { color: #ffaea3; }
+
+  .verdict-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .btn-sec {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 0 10px;
+  }
+  .btn-sec:active { transform: scale(0.97); }
+  .btn-sec.ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  /* History */
+  .hist-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 13px;
+    margin-bottom: 10px;
+  }
+  .hist-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .hist-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .hist-judge { font-size: 11.5px; color: var(--gold); white-space: nowrap; }
+  .hist-split { font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; }
+  .hist-pen { font-size: 12.5px; color: #f3a69b; }
+  .empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 26px 12px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  /* Revenue / Monetization */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 620px) {
+    .tier-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .tier {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .tier.featured {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(224, 180, 78, 0.14), rgba(20, 17, 13, 0.95));
+  }
+  .tier-name { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .tier-price { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .tier-price small { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  .tier ul {
+    margin: 0;
+    padding: 0 16px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .calc-row { margin-bottom: 14px; }
+  .calc-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .calc-head strong { color: var(--gold); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    height: 30px;
+  }
+  .rev-result {
+    background: linear-gradient(135deg, rgba(62, 181, 136, 0.18), rgba(224, 180, 78, 0.14));
+    border: 1px solid rgba(62, 181, 136, 0.45);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+  .rev-label { font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .rev-num { font-size: 26px; font-weight: 700; color: #7ce3bd; }
+  .rev-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: #272116;
+    color: var(--gold);
+    border: 1px solid var(--border-strong);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    z-index: 50;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .cta-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    color: #161108;
+    background: linear-gradient(135deg, #f0c869 0%, #c8952e 100%);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v18"/>
+          <path d="M5 7h14"/>
+          <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/>
+          <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/>
+          <path d="M8 21h8"/>
+        </svg>
+      </div>
+      <div>
+        <h1>دادگاه خنده</h1>
+        <p>اتاق داوری هوش مصنوعی · حکم خنده‌دار و قابل‌اشتراک</p>
+      </div>
+    </div>
+    <div class="pill-live">پروتوتایپ زنده</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="court" role="tab">پرونده جدید</button>
+    <button class="tab-btn" data-tab="history" role="tab">آرشیو احکام</button>
+    <button class="tab-btn" data-tab="revenue" role="tab">درآمدزایی</button>
+  </nav>
+
+  <!-- TAB 1: COURT -->
+  <section id="tab-court" class="panel active">
+    <div class="card">
+      <div class="card-title">
+        <span>۱. موضوع کل‌کل یا اختلاف</span>
+        <span class="sub">نمونه‌های آماده:</span>
+      </div>
+      <div class="presets">
+        <button class="preset-chip" data-preset="uncle">ماجرای عمو شدن و ۱۰ شکلات</button>
+        <button class="preset-chip" data-preset="pizza">دنگ پیتزای دیشب</button>
+        <button class="preset-chip" data-preset="game">مقصر باخت تو بازی</button>
+      </div>
+      <div class="field">
+        <label for="caseTitle">عنوان پرونده</label>
+        <input id="caseTitle" type="text" value="ماجرای عمو شدن و ۱۰ تا شکلات">
+      </div>
+
+      <div class="sides-grid">
+        <div class="side-box a">
+          <div class="side-head">طرف اول (شاکی)</div>
+          <div class="field">
+            <label for="nameA">اسم</label>
+            <input id="nameA" type="text" value="امیرعلی">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="claimA">ادعاش چیه؟</label>
+            <textarea id="claimA">می‌گم قبول کن عموم بشی، قرار بود ۱۰ تا شکلات بدی و هنوز نه عمو شدی نه شکلاتی دیدیم!</textarea>
+          </div>
+        </div>
+        <div class="side-box b">
+          <div class="side-head">طرف دوم (متهم)</div>
+          <div class="field">
+            <label for="nameB">اسم</label>
+            <input id="nameB" type="text" value="حسین">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="claimB">دفاعیه‌ش چیه؟</label>
+            <textarea id="claimB">فقط می‌گه «چخه» و ریموو می‌کنه، هیچ دفاعیه درست‌وحسابی هم نمیده!</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>۲. قاضی پرونده رو انتخاب کن</span>
+        <span class="sub">قاضی‌های VIP پول‌سازن</span>
+      </div>
+      <div class="judges" id="judgesGrid">
+        <button class="judge-card selected" data-judge="roast">
+          <div class="judge-top">
+            <span class="judge-name">قاضی کوبنده</span>
+            <span class="badge-free">رایگان</span>
+          </div>
+          <div class="judge-desc">تیکه‌دار، سریع و خوراک خنده تو گروه‌ها</div>
+        </button>
+        <button class="judge-card" data-judge="serious">
+          <div class="judge-top">
+            <span class="judge-name">قاضی دیوان عالی</span>
+            <span class="badge-free">رایگان</span>
+          </div>
+          <div class="judge-desc">فوق‌العاده رسمی و کتابی برای موضوعای مسخره</div>
+        </button>
+        <button class="judge-card" data-judge="street">
+          <div class="judge-top">
+            <span class="judge-name">قاضی رفاقتی</span>
+            <span class="badge-vip">VIP</span>
+          </div>
+          <div class="judge-desc">آشتی‌دهنده و مشتی با حکم‌های شیرین و عجیب</div>
+        </button>
+        <button class="judge-card" data-judge="gamer">
+          <div class="judge-top">
+            <span class="judge-name">قاضی گیمرها</span>
+            <span class="badge-vip">VIP</span>
+          </div>
+          <div class="judge-desc">اصطلاحات نوب و پرو، بن و کیک از سرور رفاقت!</div>
+        </button>
+      </div>
+
+      <button class="btn-verdict" id="runVerdict">صدور حکم نهایی</button>
+    </div>
+
+    <article class="verdict-card" id="verdictBox" aria-live="polite">
+      <div class="verdict-stamp">حکم نهایی صادر شد</div>
+      <h2 class="verdict-heading" id="vTitle"></h2>
+      <div class="verdict-meta" id="vMeta"></div>
+
+      <div class="blame-labels">
+        <span id="vLabelA" style="color:#ffaea3"></span>
+        <span id="vLabelB" style="color:#7ce3bd"></span>
+      </div>
+      <div class="blame-bar">
+        <div class="blame-a" id="vBarA" style="width:50%"></div>
+        <div class="blame-b" id="vBarB" style="width:50%"></div>
+      </div>
+
+      <div class="verdict-body" id="vBody"></div>
+      <div class="penalty-box"><strong>جریمه رسمی دادگاه:</strong> <span id="vPenalty"></span></div>
+
+      <div class="verdict-actions">
+        <button class="btn-sec" id="copyVerdict">متن آماده برای گروه</button>
+        <button class="btn-sec ghost" id="reRoll">حکم دیگه (رندوم)</button>
+      </div>
+      <button class="btn-sec" id="shareVerdict" style="width:100%;margin-top:9px">اشتراک حکم در تلگرام</button>
+      <div id="shareWrap" style="display:none;margin-top:12px">
+        <label for="shareText" style="display:block;font-size:12px;color:#b9ae98;margin-bottom:6px">متن زیر رو نگه دار و کپی کن:</label>
+        <textarea id="shareText" readonly style="min-height:115px;font-size:13px;line-height:1.65"></textarea>
+      </div>
+    </article>
+  </section>
+
+  <!-- TAB 2: HISTORY -->
+  <section id="tab-history" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>پرونده‌های ثبت‌شده</span>
+        <span class="sub" id="histCount">۰ پرونده</span>
+      </div>
+      <div id="histList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REVENUE -->
+  <section id="tab-revenue" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>چطور این ربات پول درمیاره؟</span>
+        <span class="sub">تلگرام استارز + کارت‌به‌کارت</span>
+      </div>
+      <div class="tier-grid">
+        <div class="tier">
+          <div class="tier-name">رایگان (وایرال‌ساز)</div>
+          <div class="tier-price">۰ تومان</div>
+          <ul>
+            <li>روزی ۲ حکم رایگان در هر گروه</li>
+            <li>۲ قاضی پایه (کوبنده و جدی)</li>
+            <li>واترمارک لینک ربات زیر هر حکم</li>
+          </ul>
+        </div>
+        <div class="tier featured">
+          <div class="tier-name">بسته پرونده VIP</div>
+          <div class="tier-price">۱۹,۰۰۰ <small>تومان / ۲۵ استارز</small></div>
+          <ul>
+            <li>۱۰ حکم بدون محدودیت</li>
+            <li>باز شدن قاضی‌های VIP</li>
+            <li>کارت حکم طلایی بدون واترمارک</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="tier-name">اشتراک ادمین گروه</div>
+          <div class="tier-price">۱۴۹,۰۰۰ <small>تومان / ماهانه</small></div>
+          <ul>
+            <li>حکم نامحدود برای کل گروه</li>
+            <li>همه قاضی‌های VIP و صوتی</li>
+            <li>جدول بیشترین متهم‌های ماه</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="calc-row">
+        <div class="calc-head">
+          <span>تعداد گروه‌های فعال</span>
+          <strong id="grpVal">۱۰۰ گروه</strong>
+        </div>
+        <input id="grpRange" type="range" min="20" max="1000" step="10" value="100">
+      </div>
+      <div class="calc-row">
+        <div class="calc-head">
+          <span>درصد گروه‌هایی که خرید می‌کنن</span>
+          <strong id="convVal">۱۰٪</strong>
+        </div>
+        <input id="convRange" type="range" min="3" max="30" step="1" value="10">
+      </div>
+
+      <div class="rev-result">
+        <div class="rev-label">برآورد درآمد ماهانه (فقط از اشتراک + بسته‌ها)</div>
+        <div class="rev-num" id="revNum">۳,۳۹۰,۰۰۰ تومان</div>
+        <div class="rev-sub" id="revSub">بر اساس میانگین اشتراک گروه + بسته‌های VIP و بدون حساب کردن درآمد تبلیغات</div>
+      </div>
+
+      <a class="cta-link" id="inviteBtn" href="https://t.me/share/url?url=https%3A%2F%2Ftomcat-shop.github.io%2Fcourt%2F" target="_blank" rel="noopener">دوستانت رو به دادگاه خنده دعوت کن!</a>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">کپی شد! آماده ارسال تو گروه</div>
+
+<script>
+(function() {
+  // Telegram Mini App readiness — safe in ordinary browsers too
+  try {
+    if (window.Telegram?.WebApp?.ready) window.Telegram.WebApp.ready();
+    if (window.Telegram?.WebApp?.expand) window.Telegram.WebApp.expand();
+  } catch (e) {}
+
+  const COURT_URL = 'https://tomcat-shop.github.io/court/';
+  const INVITE_TEXT = '⚖️ دادگاه خنده — اتاق داوری هوش مصنوعی! کل‌کل‌هات رو ببر دادگاه، حکم خنده‌دارش رو بگیر و بفرست تو گروه!';
+
+  function shareUrlFor(text) {
+    return 'https://t.me/share/url?url=' + encodeURIComponent(COURT_URL) + '&text=' + encodeURIComponent(text || '');
+  }
+
+  function openShare(url) {
+    try {
+      const tg = window.Telegram?.WebApp;
+      if (tg && tg.initData && typeof tg.openTelegramLink === 'function') {
+        tg.openTelegramLink(url);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  const PRESETS = {
+    uncle: {
+      title: 'ماجرای عمو شدن و ۱۰ تا شکلات',
+      nameA: 'امیرعلی',
+      claimA: 'می‌گم قبول کن عموم بشی، قرار بود ۱۰ تا شکلات بدی و هنوز نه عمو شدی نه شکلاتی دیدیم!',
+      nameB: 'حسین',
+      claimB: 'فقط می‌گه «چخه» و ریموو می‌کنه، هیچ دفاعیه درست‌وحسابی هم نمیده!'
+    },
+    pizza: {
+      title: 'دنگ پیتزای دیشب',
+      nameA: 'علی',
+      claimA: 'من کل پول پیتزا و نوشابه رو کارت کشیدم، الان همه یادشون رفته شماره کارت بگیرن!',
+      nameB: 'مهدی',
+      claimB: 'من فقط دو تا تیکه کوچیک خوردم، تازه سس‌ها رو هم خودم آوردم!'
+    },
+    game: {
+      title: 'مقصر باخت تو بازی',
+      nameA: 'امیرعلی',
+      claimA: 'می‌گم پینگ من ۴۰۰ بود، اون وسط مپ تکی راش داد و کل تیم رو فرستاد لابی!',
+      nameB: 'سهند',
+      claimB: 'من با ۲ کیل جلوتر بودم، این داشت تو تنظیمات دنبال دکمه شلیک می‌گشت!'
+    }
+  };
+
+  const JUDGES = {
+    roast: {
+      label: 'قاضی کوبنده',
+      templates: [
+        (a, b, t) => `دادگاه با بررسی دقیق «${t}» اعلام می‌کند که هر دو طرف به طرز تحسین‌برانگیزی روی اعصاب هم‌اند! اما از آنجا که ${b} به جای دفاعیه منطقی، فقط از حربه تکراری فرار استفاده کرده، کفه ترازوی تقصیر سمت او سنگین‌تر است.`,
+        (a, b, t) => `در پرونده «${t}»، اسناد نشان می‌دهد ${a} پرونده را با آب‌وتاب بزرگ کرده و ${b} هم کاملاً در حالت «حوصله ندارم» است. رأی دادگاه: جفتتان باید از هم عذرخواهی کنید ولی اول ${b}!`
+      ],
+      penalties: [
+        (a, b) => `${b} موظف است یک اسکرین‌شات کوتاه از پروفایلش یا یک استیکر خنده‌دار بفرستد و رسماً اعتراف کند «حق با ${a} بود».`,
+        (a, b) => `${a} حق دارد تا فردا شب ۲ بار توی گروه بنویسد «دادگاه به نفع من رأی داد» و ${b} فقط مجاز است قلب بگذارد.`
+      ]
+    },
+    serious: {
+      label: 'قاضی دیوان عالی',
+      templates: [
+        (a, b, t) => `به استناد ماده ۴۲ قانون کل‌کل‌های دوستانه و بررسی مستندات پرونده «${t}»، ادعای ${a} از حیث شکل و محتوا واجد وجاهت نسبی تشخیص داده شد و سکوت یا پاسخ کوتاه ${b} امارهٔ پذیرش ضمنی است.`,
+        (a, b, t) => `پس از شور قضایی در خصوص «${t}»، هیئت منصفه با اکثریت آرا مسئولیت اصلی را متوجه ${b} می‌داند؛ لیکن برای حفظ صلح عمومی گروه، سهمی از تقصیر نیز متوجه اصرارهای ${a} خواهد بود.`
+      ],
+      penalties: [
+        (a, b) => `طرف محکوم ظرف ۲۴ ساعت ملزم به ارسال یک پیام رسمی صلح و پرداخت یک فنجان چای یا نوشیدنی در اولین دیدار حضوری است.`,
+        (a, b) => `ثبت رسمی این حکم در آرشیو گروه و تعهد طرفین به ترک رفتارهای مشابه تا پایان هفته جاری.`
+      ]
+    },
+    street: {
+      label: 'قاضی رفاقتی (VIP)',
+      templates: [
+        (a, b, t) => `داداشای گلم، سر «${t}» قرار نیست رفاقت خراب شه! ته دلم می‌گه ${b} یه کوچولو لجبازی کرده و ${a} هم کم نذاشته، ولی اگه الان با یه شوخی جمعش نکنید خودم می‌آم وسط!`,
+        (a, b, t) => `با مرام باشید! تو پرونده «${t}» انصافاً ${a} یه کم حق داره، ولی ${b} هم اگه جای لجبازی یه لبخند بزنه قضیه همون لحظه بسته می‌شه.`
+      ],
+      penalties: [
+        (a, b) => `یه دنگ بستنی یا قهوه با هم بزنید و دیگه تا یه هفته اسم «${a}» و «${b}» تو دادگاه نیاد!`,
+        (a, b) => `${b} یه ویس یا پیام مشتی با مضمون «دمت گرم رفیق» بفرسته تا پرونده با صلح تموم بشه.`
+      ]
+    },
+    gamer: {
+      label: 'قاضی گیمرها (VIP)',
+      templates: [
+        (a, b, t) => `ریپلی پرونده «${t}» بررسی شد! پرفورمنس ${b} تو دفاعیه دقیقاً در حد پینگ ۹۹۹ بود، ولی ${a} هم یه کم بیش‌ازحد اسپم داد. در مجموع K/D منطقی این راند می‌رسه به ${a}!`,
+        (a, b, t) => `سیستم ضدتقلب دادگاه تو «${t}» یه خطای بزرگ از ${b} ثبت کرد: دوری از آبجکتیو و راش بی‌دلیل! ${a} این مچ رو MVP شد ولی دفعه‌ی بعدی کلچ درست‌تر بزن.`
+      ],
+      penalties: [
+        (a, b) => `${b} باید یک راند تمام نقش ساپورت ${a} رو قبول کنه و حق نداره بگه «تقصیر تیم بود»!`,
+        (a, b) => `یک هفته لقب رسمی «متهم ردیف اول لابی» روی پروفایل گروه برای ${b} ثبت شد.`
+      ]
+    }
+  };
+
+  let selectedJudge = 'roast';
+  let lastVerdictText = '';
+  const HIST_KEY_PREFIX = 'court_case_';
+  const HIST_COUNT_KEY = 'court_case_count';
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'history') renderHistory();
+    });
+  });
+
+  // Presets
+  document.querySelectorAll('.preset-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const p = PRESETS[chip.dataset.preset];
+      if (!p) return;
+      document.getElementById('caseTitle').value = p.title;
+      document.getElementById('nameA').value = p.nameA;
+      document.getElementById('claimA').value = p.claimA;
+      document.getElementById('nameB').value = p.nameB;
+      document.getElementById('claimB').value = p.claimB;
+      showToast('نمونه پرونده بارگذاری شد!');
+    });
+  });
+
+  // Judge picker
+  document.querySelectorAll('.judge-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.judge-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedJudge = card.dataset.judge;
+    });
+  });
+
+  function faNum(n) {
+    return n.toLocaleString('fa-IR');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 2100);
+  }
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function issueVerdict(save) {
+    const title = document.getElementById('caseTitle').value.trim() || 'کل‌کل بدون عنوان';
+    const a = document.getElementById('nameA').value.trim() || 'نفر اول';
+    const b = document.getElementById('nameB').value.trim() || 'نفر دوم';
+    const j = JUDGES[selectedJudge];
+
+    // Weight blame slightly toward B (48%–82%) for dramatic fun, or random either side
+    const blameB = 38 + Math.floor(Math.random() * 44);
+    const blameA = 100 - blameB;
+    const body = pick(j.templates)(a, b, title);
+    const penalty = pick(j.penalties)(a, b);
+
+    document.getElementById('vTitle').textContent = title;
+    document.getElementById('vMeta').textContent = `قاضی: ${j.label} · ${a} در برابر ${b}`;
+    document.getElementById('vLabelA').textContent = `${a}: ${faNum(blameA)}٪ تقصیر`;
+    document.getElementById('vLabelB').textContent = `${b}: ${faNum(blameB)}٪ تقصیر`;
+    document.getElementById('vBarA').style.width = blameA + '%';
+    document.getElementById('vBarB').style.width = blameB + '%';
+    document.getElementById('vBody').textContent = body;
+    document.getElementById('vPenalty').textContent = penalty;
+
+    const box = document.getElementById('verdictBox');
+    document.getElementById('shareWrap').style.display = 'none';
+    box.classList.remove('show');
+    void box.offsetWidth;
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    lastVerdictText =
+`حکم نهایی دادگاه خنده
+پرونده: ${title}
+قاضی: ${j.label}
+نتیجه: ${a} (${faNum(blameA)}٪ تقصیر) | ${b} (${faNum(blameB)}٪ تقصیر)
+
+رأی دادگاه:
+${body}
+
+جریمه: ${penalty}`;
+
+    if (save) {
+      try {
+        const count = parseInt(localStorage.getItem(HIST_COUNT_KEY) || '0', 10) + 1;
+        localStorage.setItem(HIST_COUNT_KEY, String(count));
+        localStorage.setItem(HIST_KEY_PREFIX + count, JSON.stringify({
+          id: count, title, a, b, blameA, blameB, judge: j.label, penalty,
+          date: new Date().toLocaleDateString('fa-IR')
+        }));
+      } catch (e) {}
+    }
+  }
+
+  document.getElementById('runVerdict').addEventListener('click', () => issueVerdict(true));
+  document.getElementById('reRoll').addEventListener('click', () => issueVerdict(false));
+
+  document.getElementById('copyVerdict').addEventListener('click', () => {
+    if (!lastVerdictText) return;
+    const wrap = document.getElementById('shareWrap');
+    const ta = document.getElementById('shareText');
+    ta.value = lastVerdictText;
+    wrap.style.display = 'block';
+    const fallback = () => {
+      try { ta.focus(); ta.select(); } catch (e) {}
+      showToast('متن آماده شد — نگه دار و کپی کن!');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastVerdictText).then(
+          () => showToast('کپی شد! آماده ارسال تو گروه'),
+          fallback
+        );
+      } else {
+        fallback();
+      }
+    } catch (e) {
+      fallback();
+    }
+  });
+
+  document.getElementById('shareVerdict').addEventListener('click', () => {
+    if (!lastVerdictText) return;
+    const url = shareUrlFor(lastVerdictText);
+    if (openShare(url)) return;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  const inviteBtn = document.getElementById('inviteBtn');
+  const inviteHref = shareUrlFor(INVITE_TEXT);
+  inviteBtn.href = inviteHref;
+  inviteBtn.addEventListener('click', (e) => {
+    if (openShare(inviteHref)) e.preventDefault();
+  });
+
+  function renderHistory() {
+    const list = document.getElementById('histList');
+    const count = parseInt(localStorage.getItem(HIST_COUNT_KEY) || '0', 10);
+    const items = [];
+    for (let i = count; i >= 1; i--) {
+      const raw = localStorage.getItem(HIST_KEY_PREFIX + i);
+      if (raw) {
+        try { items.push(JSON.parse(raw)); } catch (e) {}
+      }
+    }
+    document.getElementById('histCount').textContent = faNum(items.length) + ' پرونده';
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">هنوز حکمی صادر نشده!<br>یه پرونده تو تب «پرونده جدید» ثبت کن تا اینجا ذخیره شه.</div>';
+      return;
+    }
+    list.innerHTML = items.map(it => `
+      <div class="hist-item">
+        <div class="hist-top">
+          <div class="hist-title">${esc(it.title)}</div>
+          <div class="hist-judge">${esc(it.judge)}</div>
+        </div>
+        <div class="hist-split">${esc(it.a)}: ${faNum(it.blameA)}٪ · ${esc(it.b)}: ${faNum(it.blameB)}٪ · ${esc(it.date || '')}</div>
+        <div class="hist-pen">جریمه: ${esc(it.penalty)}</div>
+      </div>
+    `).join('');
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  // Revenue calculator
+  const grpRange = document.getElementById('grpRange');
+  const convRange = document.getElementById('convRange');
+  function updateRev() {
+    const g = parseInt(grpRange.value, 10);
+    const c = parseInt(convRange.value, 10);
+    const paidGroups = Math.round(g * (c / 100));
+    const subIncome = paidGroups * 149000;
+    const packIncome = Math.round(g * 0.25) * 19000; // avg 25% of groups buy 1 VIP pack/mo
+    const total = subIncome + packIncome;
+    document.getElementById('grpVal').textContent = faNum(g) + ' گروه';
+    document.getElementById('convVal').textContent = faNum(c) + '٪';
+    document.getElementById('revNum').textContent = faNum(total) + ' تومان';
+    document.getElementById('revSub').textContent =
+      `حدود ${faNum(paidGroups)} اشتراک گروهی (${faNum(subIncome)} ت) + بسته‌های VIP (${faNum(packIncome)} ت) · بدون حساب تبلیغات`;
+  }
+  grpRange.addEventListener('input', updateRev);
+  convRange.addEventListener('input', updateRev);
+  updateRev();
+})();
+</script>
+</body>
+</html>
