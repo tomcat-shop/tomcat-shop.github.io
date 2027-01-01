@@ -123,8 +123,7 @@
 
   /* Tabs */
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     gap: 8px;
     background: var(--bg-elev);
     padding: 5px;
@@ -133,6 +132,7 @@
     margin-bottom: 18px;
   }
   .tab-btn {
+    flex: 1 1 0;
     appearance: none;
     border: 0;
     background: transparent;
@@ -595,7 +595,7 @@
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="court" role="tab">پرونده جدید</button>
     <button class="tab-btn" data-tab="history" role="tab">آرشیو احکام</button>
-    <button class="tab-btn" data-tab="revenue" role="tab">درآمدزایی</button>
+    <button class="tab-btn" data-tab="revenue" role="tab" hidden>درآمدزایی</button>
   </nav>
 
   <!-- TAB 1: COURT -->
@@ -721,7 +721,7 @@
   </section>
 
   <!-- TAB 3: REVENUE -->
-  <section id="tab-revenue" class="panel">
+  <section id="tab-revenue" class="panel" hidden>
     <div class="card">
       <div class="card-title">
         <span>چطور این ربات پول درمیاره؟</span>
@@ -792,6 +792,15 @@
     if (window.Telegram?.WebApp?.ready) window.Telegram.WebApp.ready();
     if (window.Telegram?.WebApp?.expand) window.Telegram.WebApp.expand();
   } catch (e) {}
+
+  // Revenue/admin tab is only shown with ?admin=1 in the URL
+  const isAdmin = new URLSearchParams(location.search).get('admin') === '1';
+  if (isAdmin) {
+    const revTab = document.querySelector('.tab-btn[data-tab="revenue"]');
+    const revPanel = document.getElementById('tab-revenue');
+    if (revTab) revTab.hidden = false;
+    if (revPanel) revPanel.hidden = false;
+  }
 
   const COURT_URL = 'https://tomcat-shop.github.io/court/';
   const INVITE_TEXT = '⚖️ دادگاه خنده — اتاق داوری هوش مصنوعی! کل‌کل‌هات رو ببر دادگاه، حکم خنده‌دارش رو بگیر و بفرست تو گروه!';
@@ -1060,7 +1069,8 @@ ${body}
     return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   }
 
-  // Revenue calculator
+  // Revenue calculator (admin only)
+  if (!isAdmin) return;
   const grpRange = document.getElementById('grpRange');
   const convRange = document.getElementById('convRange');
   function updateRev() {
